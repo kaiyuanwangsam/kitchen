@@ -1,18 +1,13 @@
-<!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kaiyuan’s Kitchen · 开饭了</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#302d25;font:15px system-ui;padding-bottom:105px}main{width:min(90%,1150px);margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:24px 0;font:23px Georgia}small,label{font:12px system-ui;letter-spacing:2px}b{display:inline-block;background:#ac3824;color:white;padding:6px;font:17px serif;border-radius:5px;vertical-align:middle}
-section{display:grid;grid-template-columns:47% 53%;background:#eeeadd}section div{padding:10%;align-self:center}img{width:100%;object-fit:cover;display:block}section img{height:clamp(320px,31vw,425px)}h1,h2,h3{font-family:Georgia,'Songti SC',serif;font-weight:500}h1{font-size:clamp(40px,5vw,76px);margin:22px 0;line-height:1.1}label{color:#a23c28}button,input,textarea{font:inherit;color:inherit;border:1px solid #d8d2c4;border-radius:25px;background:transparent;padding:10px 18px}button{cursor:pointer}button:hover,.active,footer{background:#302d25;color:white}nav{flex-wrap:wrap;margin:35px 0 22px}h2{font-size:28px;margin:0}#filters{display:flex;gap:7px;flex-wrap:wrap}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 22px}article img{aspect-ratio:1.28;border-radius:4px;margin-bottom:16px}h3{font-size:22px;margin:7px 0}p{color:#756e61;margin:5px 0;line-height:1.7}.step{display:flex;align-items:center;gap:9px}.step button,.close{width:36px;height:36px;padding:0;font-size:21px}.add{background:#a93925;color:white;border:0}footer{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(92%,540px);padding:10px 12px 10px 24px;border-radius:40px;box-shadow:0 5px 25px #302d2533}footer button{background:#faf8f1;color:#302d25}dialog{background:#faf8f1;color:inherit;border:0;border-radius:15px;width:min(94%,480px);padding:25px}dialog::backdrop{background:#20180888}dialog .row{margin-bottom:20px}textarea,input{width:100%;border-radius:8px;margin:6px 0 16px}a{color:inherit}
-@media(max-width:760px){#grid{grid-template-columns:repeat(2,1fr);gap:24px 12px}section{display:block}section div{padding:24px}section img{height:220px}h1{margin:12px 0}header{font-size:19px}article .row{display:block}.step{margin-top:8px}h3{font-size:19px}article p{font-size:13px}nav{margin-top:25px}#filters button{padding:8px 13px}}
-</style>
-<main><header><span><b>食</b> Kaiyuan’s Kitchen</span><small>私房菜单</small></header>
-<section><div><label>01　/　CHEF’S PICK</label><h1>今天吃什么？</h1><p id="pick"></p><br><button class="add" id="feature">加入点菜单　＋</button></div><img id="hero" alt=""></section>
-<nav><h2>菜单 <small id="total"></small></h2><div id="filters"></div></nav>
-<input type="search" placeholder="搜索菜名、菜系或类别" aria-label="搜索菜单" id="query">
-<div id="grid"></div><br><p id="credit"></p></main>
-<footer><span id="count" aria-live="polite"></span><button id="view">查看点菜单　→</button></footer>
-<dialog id="cart"><div class="row"><h2>我的点菜单</h2><button class="close" onclick="this.closest('dialog').close()" aria-label="关闭">×</button></div><div id="items"></div>
-<textarea id="note" placeholder="口味备注，例如少辣" aria-label="口味备注"></textarea>
-<p>复制后发给主厨，本站不会自动发送。</p><button id="copy" class="add">复制点菜单</button> <button id="share">分享</button><p id="status"></p><textarea id="manual" hidden readonly></textarea></dialog>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petitfox’s Kitchen · 我的厨房日记</title>
+<meta name="description" content="欢迎来我的厨房，看看我最近做了什么。">
+<meta property="og:image" content="https://kaiyuanwangsam.github.io/kitchen/petitfox.jpg">
+<link rel="stylesheet" href="style.css">
+<header><strong><img class="avatar" src="petitfox.jpg" alt="">Petitfox’s Kitchen</strong><button onclick="sharePage()">分享主页 ↗</button></header>
+<section><div class="intro"><small>✦　PETITFOX　 /　厨房日记</small><h1>星星亮了，<br>开饭啦<span>。</span></h1><p>我是 Petitfox。天快黑的时候，厨房里就有了光。这里收着我做过的饭，还有一些刚出锅的小瞬间。</p><a href="#album">翻开料理相册　↓</a></div>
+<img class="sky" src="petitfox.jpg" alt="暮色里，少年和狐狸一起眺望城市上空的流星"></section>
+<main id="album"><div class="line"><h2>料理相册 <em id="total"></em></h2><input type="search" id="query" placeholder="搜索料理…" aria-label="搜索料理"></div><nav id="filters"></nav><div id="grid"></div></main>
+<footer>Petitfox’s Kitchen　 /　 私房料理手记 <a href="#">回到顶部 ↑</a></footer>
+<dialog><button class="close" aria-label="关闭" onclick="closeDish()">×</button><div id="detail"></div></dialog>
 <script src="menu.js"></script><script src="app.js"></script></html>
