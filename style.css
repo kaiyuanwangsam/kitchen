@@ -38,3 +38,8 @@ section div{height:80vw;display:flex;flex-direction:column;justify-content:end;p
 section small{font-size:9px}h1{font-size:8vw;letter-spacing:1px;margin:9px 0 0}h1 br,section p{display:none}
 main{padding:30px 0}h2{font-size:24px}input{width:116px;font-size:13px}nav{gap:16px}.tools{margin:10px 0 17px}select{max-width:108px}
 #grid{gap:24px 12px}#grid .photo{aspect-ratio:1.12}h3{font-size:17px;margin:9px 0 4px}em{font-size:13px}aside{padding:21px}footer{font-size:12px}}
+.dish{display:block;width:100%;height:auto;aspect-ratio:1.25;filter:drop-shadow(1px 8px 6px #49270828);transition:transform .3s}
+a:hover .dish{transform:translateY(-4px)}
+#grid a{text-align:center}
+#detail>img{height:auto;max-height:62dvh;object-fit:contain}
+@media(max-width:680px){.dish{aspect-ratio:1.05}}
