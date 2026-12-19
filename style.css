@@ -51,7 +51,7 @@ input{width:190px;cursor:text;font-size:15px}input::placeholder{color:var(--mute
 input::-webkit-search-cancel-button{filter:invert(1)}
 .tools{margin:30px 0 40px}
 #filters{display:flex;gap:10px}
-#filters button{padding:8px 24px;border:1px solid var(--line);border-radius:40px;color:var(--soft);font-size:15px;letter-spacing:2px;transition:all .25s}
+#filters button{white-space:nowrap;padding:8px 24px;border:1px solid var(--line);border-radius:40px;color:var(--soft);font-size:15px;letter-spacing:2px;transition:all .25s}
 #filters button:hover{border-color:#ffffff50;color:var(--ink)}
 #filters i{font:italic 500 18px var(--latin);letter-spacing:0;margin-left:4px}
 #filters [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--night)}
@@ -111,7 +111,7 @@ aside button:hover{background:var(--ink);color:var(--night)}
  .hero h1{font-size:13.5vw;letter-spacing:2px}.down{display:none}
  main{padding:50px 0 80px}.head{flex-wrap:wrap}.head h2{font-size:32px;letter-spacing:3px;gap:12px}sup{font-size:22px}
  label{width:100%;padding:10px 16px}input{width:100%;font-size:16px}
- .tools{margin:20px 0 26px}#filters{gap:6px}#filters button{padding:6px 15px;font-size:14px;letter-spacing:1px}select{max-width:110px;font-size:14px}
+ .tools{margin:20px 0 26px;flex-wrap:wrap;gap:12px}#filters{gap:6px}#filters button{padding:6px 13px;font-size:14px;letter-spacing:1px;white-space:nowrap}select{font-size:14px}
  #grid{gap:40px 14px}#grid>a{flex-basis:calc((100% - 14px)/2)}
  .dish{aspect-ratio:1.05}
  #grid small{flex-direction:column;align-items:center;margin-top:14px;font-size:10px;letter-spacing:1px}#grid small span{font-size:13px}#grid small span::before{content:none}#grid h3{font-size:17px;letter-spacing:1px}#grid h4{font-size:19px}
