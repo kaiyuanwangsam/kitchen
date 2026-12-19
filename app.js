@@ -33,8 +33,7 @@ function render(){
  const list=menu.filter(d=>(region==='全部'||region===d.region)&&(!$('kind').value||d.type===$('kind').value)&&[d.name,d.en,d.region,d.style,d.type,d.note].join(' ').toLowerCase().includes($('query').value.trim().toLowerCase()))
  $('total').textContent=pad(list.length)
  $('filters').innerHTML=['全部',...new Set(menu.map(d=>d.region))].map(r=>`<button aria-pressed="${region===r}">${r}</button>`).join('')
- $('grid').innerHTML=list.map((d,i)=>i?`<a href="#${d.id}" data-c3="${(i-1)%3}" data-c2="${(i-1)%2}"><span class="plate">${picture(d)}</span><small>${[d.region,d.type].join(' · ')}</small><h3>${d.name}</h3><em>${d.en}</em></a>`
-  :`<a class="lead" href="#${d.id}"><span class="plate">${picture(d)}</span><span class="story"><small>${[d.region,d.type].join(' · ')}</small><h3>${d.name}</h3><em>${d.en}</em><p>${d.note}</p></span></a>`).join('')||'<p class="none">没有找到，换个关键词或类别试试。</p>'
+ $('grid').innerHTML=list.map(d=>`<a href="#${d.id}"><span class="plate">${picture(d)}</span><small>${[d.region,d.type].join(' · ')}</small><h3>${d.name}</h3><em>${d.en}</em></a>`).join('')||'<p class="none">没有找到，换个关键词或类别试试。</p>'
 }
 $('kind').onchange=render
 options()

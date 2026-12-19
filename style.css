@@ -54,10 +54,9 @@ input::-webkit-search-cancel-button{filter:invert(1)}
 #filters [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--night)}
 select{font-size:15px;color:var(--soft);padding:8px 4px}select option{background:var(--night2);color:var(--ink)}
 
-/* dishes: the newest one leads across the full width, the rest fall in three staggered columns */
-#grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:30px 44px;text-align:center;color:var(--muted)}
-#grid>a{flex:0 0 calc((100% - 88px)/3);display:block;padding-bottom:50px}
-#grid>[data-c3="1"]{margin-top:110px}
+/* dishes: even rows of three, a short last row sits in the middle */
+#grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:70px 44px;text-align:center;color:var(--muted)}
+#grid>a{flex:0 0 calc((100% - 88px)/3);display:block}
 .plate{position:relative;display:block;isolation:isolate}
 .plate::before{content:"";position:absolute;inset:6% 4%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#f3a65a3a,transparent);filter:blur(12px);opacity:.75;transition:opacity .6s,transform .6s}
 .dish{display:block;width:100%;height:auto;aspect-ratio:1.15;filter:drop-shadow(0 26px 24px #000a) drop-shadow(0 4px 6px #0007);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -67,13 +66,6 @@ select{font-size:15px;color:var(--soft);padding:8px 4px}select option{background
 #grid h3{font-size:24px;letter-spacing:3px;margin:8px 0 2px;transition:color .3s}
 #grid a:hover h3{color:var(--ember)}
 #grid em{font:italic 18px var(--latin)}
-#grid>.lead{flex-basis:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:6%;text-align:left;padding:30px 0 90px;margin-bottom:30px;border-bottom:1px solid var(--line)}
-.lead .dish{aspect-ratio:1.05}
-.lead .plate::before{inset:0;background:radial-gradient(closest-side,#f3a65a4d,transparent)}
-.lead small{margin-top:0!important}
-#grid .lead h3{font-size:clamp(40px,4.8vw,68px);font-weight:900;letter-spacing:6px;line-height:1.15;margin:18px 0 10px}
-#grid .lead em{display:block;font-size:26px;color:var(--soft)}
-.lead p{margin:34px 0 0;padding-top:30px;border-top:1px solid var(--line);font:18px/2.1 var(--serif);color:#e6dbe8;max-width:22em}
 .none{flex-basis:100%;padding:60px 0;font:18px var(--serif)}
 .photo{aspect-ratio:1.3;overflow:hidden;border-radius:12px}
 
@@ -103,8 +95,7 @@ aside button{padding:11px 24px;border:1px solid #ffffff38;border-radius:40px;fon
 aside button:hover{background:var(--ink);color:var(--night)}
 
 @media(max-width:980px){
- #grid{gap:20px 30px}#grid>a{flex-basis:calc((100% - 30px)/2)}
- #grid>[data-c3="1"]{margin-top:0}#grid>[data-c2="1"]{margin-top:80px}
+ #grid{gap:56px 30px}#grid>a{flex-basis:calc((100% - 30px)/2)}
  #detail{grid-template-columns:1fr}#detail>.original{height:auto;max-height:62dvh}aside{padding:34px}}
 @media(max-width:720px){
  .top{height:70px}.logo{font-size:21px;gap:7px}.logo svg{width:28px}.share{padding:7px 13px;font-size:12px}
@@ -114,12 +105,9 @@ aside button:hover{background:var(--ink);color:var(--night)}
  main{padding:50px 0 80px}.head{flex-wrap:wrap}.head h2{font-size:32px;letter-spacing:3px;gap:12px}sup{font-size:22px}
  label{width:100%;padding:10px 16px}input{width:100%;font-size:16px}
  .tools{margin:20px 0 26px}#filters{gap:6px}#filters button{padding:6px 15px;font-size:14px;letter-spacing:1px}select{max-width:110px;font-size:14px}
- #grid{gap:10px 14px}#grid>a{flex-basis:calc((100% - 14px)/2);padding-bottom:34px}#grid>[data-c2="1"]{margin-top:56px}
+ #grid{gap:40px 14px}#grid>a{flex-basis:calc((100% - 14px)/2)}
  .dish{aspect-ratio:1.05}
  #grid small{margin-top:14px;font-size:10px;letter-spacing:1px}#grid h3{font-size:17px;letter-spacing:1px}#grid em{font-size:15px}
- #grid>.lead{grid-template-columns:1fr;gap:18px;text-align:center;padding:10px 0 50px;margin-bottom:20px}
- #grid .lead h3{font-size:10vw;letter-spacing:4px;margin:12px 0 6px}#grid .lead em{font-size:20px}
- .lead p{margin:22px auto 0;padding-top:20px;font-size:16px}
  footer{padding:50px 0 30px}footer div{font-size:14px}
  aside{padding:26px 22px 32px}aside h2{font-size:32px}aside p{font-size:16px;margin:22px 0 28px;padding-top:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
