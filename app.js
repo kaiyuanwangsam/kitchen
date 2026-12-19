@@ -33,15 +33,8 @@ function render(){
  const list=menu.filter(d=>(region==='全部'||region===d.region)&&(!$('kind').value||d.type===$('kind').value)&&[d.name,d.en,d.region,d.style,d.type,d.note].join(' ').toLowerCase().includes($('query').value.trim().toLowerCase()))
  $('total').textContent=pad(list.length)
  $('filters').innerHTML=['全部',...new Set(menu.map(d=>d.region))].map(r=>`<button aria-pressed="${region===r}">${r}</button>`).join('')
- $('grid').innerHTML=list.map(d=>`<a href="#${d.id}"><span class="plate">${picture(d)}</span><small>${[d.region,d.type].join(' · ')}</small><h3>${d.name}</h3><em>${d.en}</em></a>`).join('')||'没有找到，换个关键词或类别试试。'
-}
-function intro(){
- const by=r=>menu.filter(d=>d.region===r).length
- $('stats').innerHTML=[[menu.length,'道家常菜'],[by('中式'),'道中式'],[by('西式'),'道西式']].map(([n,t])=>`<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')
- const [a,b]=menu
- $('latest').innerHTML=`<div class="lead"><a class="big plate" href="#${a.id}">${picture(a,'f-')}</a>
-  <div class="story"><p class="kicker">最新出锅</p><h2>${a.name}</h2><em>${a.en}</em><p>${a.note}</p><a class="btn" href="#${a.id}">看这道菜</a></div></div>
-  ${b?`<a class="also" href="#${b.id}"><span class="plate">${picture(b,'f-')}</span><span><small>也刚做好</small><b>${b.name}</b><em>${b.en}</em></span></a>`:''}`
+ $('grid').innerHTML=list.map((d,i)=>i?`<a href="#${d.id}" data-c3="${(i-1)%3}" data-c2="${(i-1)%2}"><span class="plate">${picture(d)}</span><small>${[d.region,d.type].join(' · ')}</small><h3>${d.name}</h3><em>${d.en}</em></a>`
+  :`<a class="lead" href="#${d.id}"><span class="plate">${picture(d)}</span><span class="story"><small>${[d.region,d.type].join(' · ')}</small><h3>${d.name}</h3><em>${d.en}</em><p>${d.note}</p></span></a>`).join('')||'<p class="none">没有找到，换个关键词或类别试试。</p>'
 }
 $('kind').onchange=render
 options()
@@ -68,4 +61,4 @@ async function sharePage(id=''){
  catch{prompt('复制分享链接',url)}
 }
 window.onhashchange=route
-intro();render();route()
+render();route()
