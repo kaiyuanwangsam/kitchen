@@ -75,7 +75,7 @@ footer div{width:var(--wrap);margin:40px auto 0;display:flex;justify-content:spa
 footer a:hover{color:var(--ember)}
 
 /* dish detail */
-dialog{padding:0;border:0;width:min(94vw,1060px);max-height:90dvh;background:var(--night2);color:var(--ink);border-radius:20px;overflow:auto;box-shadow:0 0 0 1px var(--line),0 50px 100px -30px #000}
+dialog{padding:0;border:0;width:min(94vw,1060px);max-height:90dvh;background:var(--night2);color:var(--ink);border-radius:20px;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;box-shadow:0 0 0 1px var(--line),0 50px 100px -30px #000}
 dialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}}
 dialog::backdrop{background:#07081499;backdrop-filter:blur(8px)}body:has(dialog[open]){overflow:hidden}
@@ -84,7 +84,7 @@ dialog::backdrop{background:#07081499;backdrop-filter:blur(8px)}body:has(dialog[
 #detail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 #detail>img{width:100%;display:block}
 #detail>.original{height:min(90dvh,740px);object-fit:cover}
-#detail:has(.wide){grid-template-columns:1fr}#detail>.wide{height:auto;max-height:60dvh}
+#detail:has(.wide){grid-template-columns:1fr}#detail>.wide{height:52dvh}#detail:has(.wide) aside{padding:34px 52px 40px}#detail:has(.wide) aside p{margin:22px 0 28px;padding-top:20px}
 #detail>img:not(.original){grid-column:1/-1;width:auto;max-width:100%;max-height:80dvh;justify-self:center}
 aside{padding:60px 52px;align-self:center}
 aside small{font-size:13px;letter-spacing:2px;color:var(--ember)}
