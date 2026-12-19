@@ -16,14 +16,14 @@ const cutouts={
  rice:['42 -16 369 308','M60 171 C44 75 148 2 243 2 Q321 2 365 43 Q372 50 375 55 C418 139 363 214 305 236 Q295 258 263 262 Q247 277 222 270 Q198 278 178 267 Q149 271 123 242 Q67 223 60 171Z'],
 }
 
-function picture(d){
+function picture(d,key=''){
  const cut=cutouts[d.id]
  if(!cut)return `<div class="photo"><img src="${d.photo}" alt="${d.name}" style="width:100%"></div>`
  const [box,path,transform='']=cut
  const [w,h]=wide.includes(d.id)?[400,300]:[300,400]
  return `<svg class="dish" viewBox="${box}" role="img" aria-label="${d.name}">
-  <defs><clipPath id="mask-${d.id}"><path d="${path}"/></clipPath></defs>
-  <g transform="${transform}"><image href="${d.photo}" width="${w}" height="${h}" clip-path="url(#mask-${d.id})"/></g>
+  <defs><clipPath id="mask-${key}${d.id}"><path d="${path}"/></clipPath></defs>
+  <g transform="${transform}"><image href="${d.photo}" width="${w}" height="${h}" clip-path="url(#mask-${key}${d.id})"/></g>
  </svg>`
 }
 function options(){
@@ -33,7 +33,15 @@ function render(){
  const list=menu.filter(d=>(region==='全部'||region===d.region)&&(!$('kind').value||d.type===$('kind').value)&&[d.name,d.en,d.region,d.style,d.type,d.note].join(' ').toLowerCase().includes($('query').value.trim().toLowerCase()))
  $('total').textContent=pad(list.length)
  $('filters').innerHTML=['全部',...new Set(menu.map(d=>d.region))].map(r=>`<button aria-pressed="${region===r}">${r}</button>`).join('')
- $('grid').innerHTML=list.map(d=>`<a href="#${d.id}">${picture(d)}<small>${[d.region,d.type].join(' · ')}</small><h3>${d.name}</h3><em>${d.en}</em></a>`).join('')||'没有找到，换个关键词或类别试试。'
+ $('grid').innerHTML=list.map(d=>`<a href="#${d.id}"><span class="plate">${picture(d)}</span><small>${[d.region,d.type].join(' · ')}</small><h3>${d.name}</h3><em>${d.en}</em></a>`).join('')||'没有找到，换个关键词或类别试试。'
+}
+function intro(){
+ const by=r=>menu.filter(d=>d.region===r).length
+ $('stats').innerHTML=[[menu.length,'道家常菜'],[by('中式'),'道中式'],[by('西式'),'道西式']].map(([n,t])=>`<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')
+ const [a,b]=menu
+ $('latest').innerHTML=`<div class="lead"><a class="big plate" href="#${a.id}">${picture(a,'f-')}</a>
+  <div class="story"><p class="kicker">最新出锅</p><h2>${a.name}</h2><em>${a.en}</em><p>${a.note}</p><a class="btn" href="#${a.id}">看这道菜</a></div></div>
+  ${b?`<a class="also" href="#${b.id}"><span class="plate">${picture(b,'f-')}</span><span><small>也刚做好</small><b>${b.name}</b><em>${b.en}</em></span></a>`:''}`
 }
 $('kind').onchange=render
 options()
@@ -54,10 +62,10 @@ function route(){
 }
 async function sharePage(id=''){
  const url=location.href.split('#')[0]+(id?'#'+id:'')
- const btn=id?document.querySelector('aside button'):document.querySelector('header button')
+ const btn=id?document.querySelector('aside button'):document.querySelector('.share')
  if(navigator.share)try{return await navigator.share({title:document.title,url})}catch(e){if(e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(url);btn.textContent='链接已复制';setTimeout(()=>btn.textContent=id?'分享这道菜 ↗':'分享相册　↗',2000)}
+ try{await navigator.clipboard.writeText(url);btn.textContent='链接已复制';setTimeout(()=>btn.textContent=id?'分享这道菜 ↗':'分享相册 ↗',2000)}
  catch{prompt('复制分享链接',url)}
 }
 window.onhashchange=route
-render();route()
+intro();render();route()
