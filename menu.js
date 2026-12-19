@@ -1,4 +1,6 @@
 const menu = [
+ {id:'braised',name:'卤鸡腿卤蛋',en:'Soy-braised drumsticks & eggs',region:'中式',style:'',type:'卤味',photo:'photos/9412.jpg',note:'鸡腿和鸡蛋一起卤成酱色，锅里还有八角和葱段。'},
+ {id:'tomatobeef',name:'番茄牛肉炒蛋',en:'Tomato, egg & beef stir-fry',region:'中式',style:'',type:'炒菜',photo:'photos/9399.jpg',note:'番茄炒出红红的汤汁，鸡蛋和牛肉都裹在里面，最后撒一把葱花。'},
  {id:'noodles',name:'番茄鸡蛋面',en:'Tomato & egg noodles',region:'中式',style:'',type:'面食',frame:[1.14,51,56],photo:'photos/9158.jpg',note:'番茄煮出红汤，鸡蛋散成软软的小块。最后撒一把葱花，趁热吃。'},
  {id:'wrap',name:'柠檬香煎鸡肉土豆卷饼',en:'Lemon chicken & potato wrap',region:'西式',style:'',type:'面包与卷饼',frame:[1.13,48,52],photo:'photos/9213.jpg',note:'鸡肉和小块土豆煎到金黄，挤点柠檬汁，用热饼卷起来。'},
  {id:'disanxian',name:'地三鲜',en:'Eggplant, potato & green pepper',region:'中式',style:'东北菜',type:'炒菜',frame:[1.08,50,51],photo:'photos/9139.jpg',note:'茄子吸饱汤汁，土豆绵软，青椒还留着一点脆。'},
