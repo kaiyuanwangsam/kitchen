@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id), modal=document.querySelector('dialog')
-let region='全部'
+let region=''
 const wide=['eggs','rice'] // landscape photos
 const pad=n=>String(n).padStart(2,'0')
 // Paths use the original photograph's coordinates scaled to a 400-unit long edge.
@@ -26,18 +26,22 @@ function picture(d,key=''){
   <g transform="${transform}"><image href="${d.photo}" width="${w}" height="${h}" clip-path="url(#mask-${key}${d.id})"/></g>
  </svg>`
 }
+const EN={'中式':'Chinese','西式':'Western','东北菜':'Dongbei','川菜':'Sichuan','意式':'Italian','美式':'American',
+ '面食':'Noodles & pasta','面包与卷饼':'Breads & wraps','炒菜':'Stir-fries','煎蛋':'Eggs','米饭':'Rice','卤味':'Braised'}
+const en=t=>EN[t]||t
 function options(){
- $('kind').innerHTML='<option value="">全部类别</option>'+[...new Set(menu.filter(d=>region==='全部'||region===d.region).map(d=>d.type))].map(t=>`<option>${t}</option>`).join('')
+ $('kind').innerHTML='<option value="">全部类别 · All kinds</option>'+[...new Set(menu.filter(d=>!region||region===d.region).map(d=>d.type))].map(t=>`<option value="${t}">${t} · ${en(t)}</option>`).join('')
 }
 function render(){
- const list=menu.filter(d=>(region==='全部'||region===d.region)&&(!$('kind').value||d.type===$('kind').value)&&[d.name,d.en,d.region,d.style,d.type,d.note].join(' ').toLowerCase().includes($('query').value.trim().toLowerCase()))
+ const q=$('query').value.trim().toLowerCase()
+ const list=menu.filter(d=>(!region||region===d.region)&&(!$('kind').value||d.type===$('kind').value)&&[d.name,d.en,d.region,en(d.region),d.style,en(d.style),d.type,en(d.type),d.note,d.note_en].join(' ').toLowerCase().includes(q))
  $('total').textContent=pad(list.length)
- $('filters').innerHTML=['全部',...new Set(menu.map(d=>d.region))].map(r=>`<button aria-pressed="${region===r}">${r}</button>`).join('')
- $('grid').innerHTML=list.map(d=>`<a href="#${d.id}"><span class="plate">${picture(d)}</span><small>${[d.region,d.type].join(' · ')}</small><h3>${d.name}</h3><em>${d.en}</em></a>`).join('')||'<p class="none">没有找到，换个关键词或类别试试。</p>'
+ $('filters').innerHTML=[['','全部','All'],...[...new Set(menu.map(d=>d.region))].map(r=>[r,r,en(r)])].map(([v,zh,e])=>`<button data-r="${v}" aria-pressed="${region===v}">${zh} <i lang="en">${e}</i></button>`).join('')
+ $('grid').innerHTML=list.map(d=>`<a href="#${d.id}"><span class="plate">${picture(d)}</span><small>${d.region} · ${d.type}<span lang="en">${en(d.region)} · ${en(d.type)}</span></small><h3>${d.name}</h3><h4 lang="en">${d.en}</h4></a>`).join('')||'<p class="none">没有找到，换个关键词或类别试试。<span lang="en">Nothing found. Try another word or kind.</span></p>'
 }
 $('kind').onchange=render
 options()
-$('filters').onclick=e=>{if(e.target.matches('button')){region=e.target.textContent;options();render()}}
+$('filters').onclick=e=>{const b=e.target.closest('button');if(b){region=b.dataset.r;options();render()}}
 $('query').oninput=render
 function closeDish(){
  modal.close()
@@ -48,16 +52,18 @@ modal.onclick=e=>{if(e.target===modal)closeDish()}
 function route(){
  const d=menu.find(x=>location.hash==='#'+x.id)
  if(!d)return modal.close()
- $('detail').innerHTML=`<img class="original${wide.includes(d.id)?' wide':''}" src="${d.photo}" alt="${d.name}"><aside><small>${[d.region,d.style].filter(Boolean).join(" · ")}　/　${d.type}</small><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜 ↗</button></aside>${d.extra?'<img src="'+d.extra+'" alt="两份热狗的合照">':''}`
+ const tags=[d.region,d.style,d.type].filter(Boolean)
+ $('detail').innerHTML=`<img class="original${wide.includes(d.id)?' wide':''}" src="${d.photo}" alt="${d.name} ${d.en}"><aside><small>${tags.join(' · ')}<span lang="en">${tags.map(en).join(' · ')}</span></small><h2>${d.name}</h2><h3 lang="en">${d.en}</h3><div class="notes"><p>${d.note}</p>${d.note_en?`<p lang="en">${d.note_en}</p>`:''}</div><button onclick="sharePage('${d.id}')">分享 · Share ↗</button></aside>${d.extra?'<img src="'+d.extra+'" alt="两份热狗 Two hot dogs">':''}`
  modal.showModal()
  modal.scrollTop=0
 }
 async function sharePage(id=''){
  const url=location.href.split('#')[0]+(id?'#'+id:'')
  const btn=id?document.querySelector('aside button'):document.querySelector('.share')
+ const label=btn.textContent
  if(navigator.share)try{return await navigator.share({title:document.title,url})}catch(e){if(e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(url);btn.textContent='链接已复制';setTimeout(()=>btn.textContent=id?'分享这道菜 ↗':'分享相册 ↗',2000)}
- catch{prompt('复制分享链接',url)}
+ try{await navigator.clipboard.writeText(url);btn.textContent='已复制 · Copied';setTimeout(()=>btn.textContent=label,2000)}
+ catch{prompt('复制分享链接 · Copy link',url)}
 }
 window.onhashchange=route
 render();route()
