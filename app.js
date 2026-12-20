@@ -32,7 +32,7 @@ function frame(d,cls='shot'){
  const [w,h]=wide.includes(d.id)?[400,300]:[300,400]
  const [x,y,bw,bh]=cut?cut[0].split(' ').map(Number):[0,0,w,h]
  const transform=cut&&cut[2]||''
- const r=4/5, H=Math.min(bh,bw/r)*.84, W=H*r, cx=x+bw/2, cy=y+bh/2
+ const r=1, H=Math.min(bh,bw/r)*.9, W=H*r, cx=x+bw/2, cy=y+bh/2
  return `<svg class="${cls}" viewBox="${cx-W/2} ${cy-H/2} ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${d.name}"><g transform="${transform}"><image href="${d.photo}" width="${w}" height="${h}" preserveAspectRatio="none"/></g></svg>`
 }
 function entry(d){
