@@ -1,4 +1,5 @@
 const menu = [
+ {id:'salmon',name:'香煎三文鱼',en:'Pan-seared salmon, lemon & broccoli',region:'西式',style:'',type:'鱼',photo:'photos/9464.jpg',note:'老普林尼在《自然史》里写过，在高卢的阿基坦，人们爱河里的鲑鱼，胜过一切海鱼。它的拉丁名 salmo 辗转法语，成了英语的 salmon，粤语照着音念，便有了“三文鱼”。它生在河里，长在海里，最后又逆流回到出生的地方。这一锅不必繁复：鱼肉煎到金黄，柠檬片在油里浸出清香，西兰花与两段面包吸着锅底的汁。'},
  {id:'steak',name:'香煎牛排配西兰花',en:'Seared steak with broccoli & garlic',region:'西式',style:'',type:'牛排',photo:'photos/9458.jpg',note:'Steak 一词在十五世纪进入英语，多半源自古诺尔斯语的 steik，意思是“烤肉”。几百年过去，火候仍是它唯一的秘密：外层焦香成壳，内里留一抹温柔的粉红。西兰花与整瓣蒜在同一口锅里，借着余温慢慢软下来。'},
  {id:'braised',name:'卤鸡腿卤蛋',en:'Soy-braised drumsticks & eggs',region:'中式',style:'',type:'卤味',photo:'photos/9412.jpg',note:'《楚辞·招魂》里有一道“露鸡”，郭沫若释作“卤鸡”，人们常把它当作卤味最早的影子。两千多年后，卤仍是一件急不来的事。八角、葱段与酱色的汤在小火里一点点渗进去，把时间熬成琥珀色。'},
  {id:'tomatobeef',name:'番茄牛肉炒蛋',en:'Tomato, egg & beef stir-fry',region:'中式',style:'',type:'炒菜',photo:'photos/9399.jpg',note:'番茄在明代万历年间远渡而来，《群芳谱》称它“蕃柿”，此后三百多年，它只是供人观赏的红果。直到上世纪三十年代它才被端上餐桌，又过了二十年，才走进寻常人家。如今它与鸡蛋、牛肉同锅，熬出一汪酸甜的红汤。'},

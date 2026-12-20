@@ -1,9 +1,10 @@
 const $=id=>document.getElementById(id), modal=document.querySelector('dialog')
 let region='全部'
-const wide=['eggs','rice','steak'] // landscape photos
+const wide=['eggs','rice','steak','salmon'] // landscape photos
 const pad=n=>String(n).padStart(2,'0')
 // Paths use the original photograph's coordinates scaled to a 400-unit long edge.
 const cutouts={
+ salmon:['36 4 366 298','M60 95 C85 45 140 15 200 10 C280 5 350 45 378 115 C392 145 400 175 396 205 C392 250 340 292 270 298 C210 302 160 285 130 262 C100 242 70 215 55 185 C40 160 40 125 60 95Z'],
  steak:['38 14 330 280','M62 156 C58 94 100 40 176 37 C246 34 306 54 326 110 C344 162 346 222 306 250 C266 274 196 274 136 266 C88 260 66 214 62 156Z'],
  braised:['-14 58 328 318','M8 205 C8 120 70 76 152 76 C234 76 292 120 292 205 C292 290 245 356 150 358 C55 356 8 290 8 205Z'],
  tomatobeef:['-3 41 287 350','M2 230 C2 125 72 46 158 46 C226 46 279 110 279 205 C279 300 226 385 146 386 C56 386 2 330 2 230Z'],
