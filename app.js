@@ -69,4 +69,8 @@ async function sharePage(id=''){
  catch{prompt('复制分享链接',url)}
 }
 window.onhashchange=route
+// the masthead word spans the full width of the page
+function fitMast(){const m=document.querySelector('.masthead'),box=m.parentElement.clientWidth-parseFloat(getComputedStyle(m.parentElement).paddingLeft)*2
+ m.style.fontSize='';const f=parseFloat(getComputedStyle(m).fontSize);m.style.fontSize=f*box/m.getBoundingClientRect().width*1.035+'px'}
+addEventListener('resize',fitMast);document.fonts.ready.then(fitMast);fitMast()
 render();route()
