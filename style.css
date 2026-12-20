@@ -37,7 +37,7 @@ h1,h2,h3,p{margin:0}
 .standfirst p{font:400 clamp(17px,1.7vw,22px)/1.5 var(--song);color:var(--soft)}
 
 /* front page: three short columns, like a newspaper */
-.front{display:grid;grid-template-columns:2fr 1fr;border-bottom:1px solid var(--ink)}
+.front{display:grid;grid-template-columns:2fr 1fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 .front section{padding:22px 28px 26px}
 .front section:first-child{padding-left:0}
 .front section:last-child{padding-right:0}
