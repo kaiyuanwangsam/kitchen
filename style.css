@@ -71,7 +71,6 @@ dialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1)}
 #detail h2{margin-top:26px;font:900 clamp(32px,6vw,52px)/1.15 var(--hei);letter-spacing:.01em}
 #detail em{display:block;margin-top:6px;font:italic 400 clamp(21px,3vw,27px)/1.3 var(--serif);color:var(--soft)}
 #detail p{margin-top:30px;font:400 17px/2 var(--song);letter-spacing:.02em;text-align:justify;color:var(--soft)}
-#detail p::first-letter{float:left;font:900 3.3em/.92 var(--hei);margin:.08em .14em 0 0;color:var(--ink)}
 #detail button{margin-top:30px;font:500 12px/1 var(--mono);letter-spacing:.06em;padding:12px 18px;border:1px solid var(--ink);border-radius:30px;transition:background .25s,color .25s}
 #detail button:hover{background:var(--ink);color:var(--bg)}
 .close{position:absolute;right:20px;top:18px;z-index:2;font:500 12px/1 var(--mono);letter-spacing:.06em;padding:8px 0;color:var(--muted)}

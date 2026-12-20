@@ -57,7 +57,7 @@ modal.onclick=e=>{if(e.target===modal)closeDish()}
 function route(){
  const d=menu.find(x=>location.hash==='#'+x.id)
  if(!d)return modal.close()
- $('detail').innerHTML=`<article><div class="meta"><span>${label(d)}</span><span>${d.type}</span></div><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜 ↗</button></article>`
+ $('detail').innerHTML=`<article><div class="meta"><span>${label(d)}</span><span>No. ${String(menu.indexOf(d)+1).padStart(2,"0")}</span></div><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜 ↗</button></article>`
  modal.showModal()
  modal.scrollTop=0
 }
