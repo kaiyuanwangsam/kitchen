@@ -1,9 +1,10 @@
 const $=id=>document.getElementById(id), modal=document.querySelector('dialog')
 let region='全部'
-const wide=['eggs','rice'] // landscape photos
+const wide=['eggs','rice','steak'] // landscape photos
 const pad=n=>String(n).padStart(2,'0')
 // Paths use the original photograph's coordinates scaled to a 400-unit long edge.
 const cutouts={
+ steak:['38 14 330 280','M62 156 C58 94 100 40 176 37 C246 34 306 54 326 110 C344 162 346 222 306 250 C266 274 196 274 136 266 C88 260 66 214 62 156Z'],
  braised:['-14 58 328 318','M8 205 C8 120 70 76 152 76 C234 76 292 120 292 205 C292 290 245 356 150 358 C55 356 8 290 8 205Z'],
  tomatobeef:['-3 41 287 350','M2 230 C2 125 72 46 158 46 C226 46 279 110 279 205 C279 300 226 385 146 386 C56 386 2 330 2 230Z'],
  noodles:['-5 63 310 285','M2 166 Q5 147 19 136 C91 49 270 65 291 188 Q292 195 291 203 Q291 230 279 249 L269 262 Q259 281 233 295 Q214 319 197 318 Q187 330 163 327 L141 333 Q109 328 101 328 Q74 318 60 308 Q27 292 14 264 Q0 235 2 166Z'],
@@ -48,7 +49,7 @@ modal.onclick=e=>{if(e.target===modal)closeDish()}
 function route(){
  const d=menu.find(x=>location.hash==='#'+x.id)
  if(!d)return modal.close()
- $('detail').innerHTML=`<img class="original${wide.includes(d.id)?' wide':''}" src="${d.photo}" alt="${d.name}"><aside><small>${[d.region,d.style].filter(Boolean).join(" · ")}　/　${d.type}</small><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜 ↗</button></aside>${d.extra?'<img src="'+d.extra+'" alt="两份热狗的合照">':''}`
+ $('detail').innerHTML=`<img class="original${wide.includes(d.id)?' wide':''}" src="${d.photo}" alt="${d.name}"><aside><small>${[d.region,d.style].filter(Boolean).join(" · ")}　/　${d.type}</small><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜 ↗</button></aside>${d.extra?'<img src="'+d.extra+'" alt="'+(d.extraAlt||'')+'">':''}`
  modal.showModal()
  modal.scrollTop=0
 }
