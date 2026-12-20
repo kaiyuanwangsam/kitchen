@@ -44,7 +44,7 @@ function entry(d,i){
   <span class="plate">${medallion(d)}</span>
   <span class="words">
    <span class="line"><b>${d.name}</b>${d===menu[0]?'<i class="new">新</i>':''}<span class="dots"></span><span class="tag">${tag}</span></span>
-   <em>${d.en}</em>
+   <em>${d.en}</em><span class="tag tag2">${tag}</span>
   </span>
  </a>`
 }

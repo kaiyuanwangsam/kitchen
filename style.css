@@ -68,6 +68,7 @@ h1,h2,h3,p{margin:0}
 .new{font:normal 600 10px/1 var(--serif);letter-spacing:.1em;color:var(--fox);border:1px solid #b0532a99;border-radius:2px;padding:3px 3px 3px 4px;align-self:center;position:relative;top:-1px}
 .dots{flex:1;align-self:end;margin-bottom:.45em;min-width:20px;border-bottom:1px dotted #8b7d6f80}
 .tag{font-size:13px;letter-spacing:.26em;margin-right:-.26em;color:var(--gold);white-space:nowrap}
+.tag2{display:none}
 .words em{display:block;margin-top:2px;font:italic 400 clamp(16px,1.8vw,19px)/1.35 var(--latin);color:var(--soft)}
 .dishrow:hover .plate{transform:rotate(-8deg) scale(1.05);box-shadow:0 0 0 1px var(--gold),0 0 0 5px #fbf7ef,0 0 0 6px #a3803f80,0 16px 26px -8px #3a281599,0 3px 5px -2px #3a281560}
 .dishrow:hover b{color:var(--fox)}
@@ -107,7 +108,8 @@ dialog[open]{animation:rise .6s cubic-bezier(.2,.8,.2,1)}
  .course h2{letter-spacing:.4em;margin-right:-.4em}
  .line{flex-wrap:wrap;gap:2px 8px}
  .dots{display:none}
- .tag{flex-basis:100%;order:3;font-size:12px;margin-top:2px}
+ .line .tag{display:none}
+ .tag2{display:block;margin-top:4px;font-size:12px}
  .line b{letter-spacing:.08em}
  .words em{font-size:16px}
  .plate{box-shadow:0 0 0 1px #a3803f80,0 0 0 4px #fbf7ef,0 0 0 5px #a3803f40,0 8px 14px -6px #3a281580}
