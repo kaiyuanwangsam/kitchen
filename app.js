@@ -17,53 +17,55 @@ const cutouts={
 }
 
 const courses=[
- ['main','主菜','Les Plats','Mains'],
- ['wok','小炒','Du Wok','From the Wok'],
- ['grain','面与饭','Nouilles & Riz','Noodles & Rice'],
- ['brunch','早午餐','Le Brunch','Brunch'],
+ ['main','主菜','Mains'],
+ ['wok','小炒','From the Wok'],
+ ['grain','面与饭','Noodles & Rice'],
+ ['brunch','早午餐','Brunch'],
 ]
-const roman=['I','II','III','IV','V','VI','VII','VIII']
 const cnNum='〇一二三四五六七八九'
 const cnCount=n=>n<10?cnNum[n]:n<20?'十'+(n%10?cnNum[n%10]:''):cnNum[Math.floor(n/10)]+'十'+(n%10?cnNum[n%10]:'')
+const pad=n=>String(n).padStart(2,'0')
 
-// A round "plate" cropped from the photograph, centred on the dish (from its cutout box).
-function medallion(d){
+// A tight 4:5 crop of the photograph around the dish (centred on its cutout box).
+function frame(d,cls='shot'){
  const cut=cutouts[d.id]
  const [w,h]=wide.includes(d.id)?[400,300]:[300,400]
- let [x,y,bw,bh]=cut?cut[0].split(' ').map(Number):[0,0,w,h]
+ const [x,y,bw,bh]=cut?cut[0].split(' ').map(Number):[0,0,w,h]
  const transform=cut&&cut[2]||''
- const s=Math.min(bw,bh)*.84, cx=x+bw/2, cy=y+bh/2
- return `<svg class="dish" viewBox="${cx-s/2} ${cy-s/2} ${s} ${s}" role="img" aria-label="${d.name}">
-  <defs><clipPath id="round-${d.id}"><circle cx="${cx}" cy="${cy}" r="${s/2}"/></clipPath></defs>
-  <g clip-path="url(#round-${d.id})"><g transform="${transform}"><image href="${d.photo}" width="${w}" height="${h}" preserveAspectRatio="none"/></g></g>
- </svg>`
+ const r=4/5, H=Math.min(bh,bw/r)*.84, W=H*r, cx=x+bw/2, cy=y+bh/2
+ return `<svg class="${cls}" viewBox="${cx-W/2} ${cy-H/2} ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${d.name}"><g transform="${transform}"><image href="${d.photo}" width="${w}" height="${h}" preserveAspectRatio="none"/></g></svg>`
 }
-function entry(d,i){
- const tag=d.style||d.region
- return `<a class="dishrow" href="#${d.id}" style="--i:${i}">
-  <span class="plate">${medallion(d)}</span>
-  <span class="words">
-   <span class="line"><b>${d.name}</b>${d===menu[0]?'<i class="new">新</i>':''}<span class="dots"></span><span class="tag">${tag}</span></span>
-   <em>${d.en}</em><span class="tag tag2">${tag}</span>
-  </span>
+function entry(d){
+ const tag=[d.region,d.style].filter(Boolean).join(' · ')
+ return `<a class="dish" href="#${d.id}" data-id="${d.id}">
+  <span class="name"><b>${d.name}</b>${d===menu[0]?'<i class="new">New</i>':''}</span>
+  <em>${d.en}</em>
+  <span class="tag">${tag}</span>
+  <span class="thumb">${frame(d,'shot')}</span>
  </a>`
 }
 function render(){
  const groups=courses.map(c=>[c,menu.filter(d=>d.course===c[0])])
  const rest=menu.filter(d=>!courses.some(c=>c[0]===d.course))
- if(rest.length)groups.push([['more','其他','Et Encore','More'],rest])
+ if(rest.length)groups.push([['more','其他','More'],rest])
  const shown=groups.filter(g=>g[1].length)
- $('index').innerHTML=shown.map(([c])=>`<a href="#course-${c[0]}" onclick="event.preventDefault();document.getElementById('course-${c[0]}').scrollIntoView({behavior:'smooth'})">${c[1]}</a>`).join('<span>·</span>')
+ $('index').innerHTML=shown.map(([c])=>`<a href="#course-${c[0]}" onclick="event.preventDefault();document.getElementById('course-${c[0]}').scrollIntoView({behavior:'smooth'})">${c[1]}</a>`).join('')
  $('menu').innerHTML=shown.map(([c,list],n)=>`<section class="course" id="course-${c[0]}">
-  <header><span class="num">${roman[n]||n+1}</span><h2>${c[1]}</h2><p>${c[2]} <span>·</span> ${c[3]}</p></header>
-  ${list.map(entry).join('')}
+  <div class="side">
+   <p class="no">${pad(n+1)}</p><h2>${c[1]}</h2><p class="en">${c[2]}</p>
+   <figure class="preview">${list.map((d,i)=>`<span class="pv${i?'':' on'}" data-for="${d.id}">${frame(d,'shot')}</span>`).join('')}</figure>
+  </div>
+  <div class="list">${list.map(entry).join('')}</div>
  </section>`).join('')
- // season line, in Chinese and French, from today's date
- const now=new Date(), m=now.getMonth(), q=[3,3,0,0,0,1,1,1,2,2,2,3][m]
- const yr=now.getFullYear()
- const fr=['Carte de Printemps',"Carte d’Été","Carte d’Automne","Carte d’Hiver"][q]
- $('season').innerHTML=`<span>${'春夏秋冬'[q]}季菜单 · ${String(yr).split('').map(c=>cnNum[c]).join('')}</span><em>${fr}</em><small>共${cnCount(menu.length)}道</small>`
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'})
+ const now=new Date(), q=[3,3,0,0,0,1,1,1,2,2,2,3][now.getMonth()]
+ $('season').innerHTML=`${String(now.getFullYear()).split('').map(c=>cnNum[c]).join('')} · ${'春夏秋冬'[q]} <span>${['Spring','Summer','Autumn','Winter'][q]} ${now.getFullYear()}</span>`
+ $('count').innerHTML=`共${cnCount(menu.length)}道 <span>${menu.length} dishes</span>`
+ // hovering a dish shows its photograph in the course column
+ document.querySelectorAll('.course').forEach(sec=>sec.addEventListener('pointerover',e=>{
+  const a=e.target.closest('.dish'); if(!a)return
+  sec.querySelectorAll('.pv').forEach(p=>p.classList.toggle('on',p.dataset.for===a.dataset.id))
+ }))
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'})
  document.querySelectorAll('.course').forEach(el=>io.observe(el))
 }
 function closeDish(){
@@ -75,17 +77,18 @@ modal.onclick=e=>{if(e.target===modal)closeDish()}
 function route(){
  const d=menu.find(x=>location.hash==='#'+x.id)
  if(!d)return modal.close()
- const c=courses.find(c=>c[0]===d.course)||['','其他','','More']
- $('detail').innerHTML=`<aside><small>${c[1]}　·　${[d.region,d.style].filter(Boolean).join(' · ')}</small><h2>${d.name}</h2><em>${d.en}</em><svg class="orn" width="200" height="14" aria-hidden="true"><use href="#orn"/></svg><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜</button></aside>`
+ const c=courses.find(c=>c[0]===d.course)||['','其他','More']
+ $('detail').innerHTML=`<aside><small>${c[1]} <span>${c[2]}</span>　—　${[d.region,d.style].filter(Boolean).join(' · ')}</small><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜</button></aside>`
  modal.showModal()
  modal.scrollTop=0
 }
 async function sharePage(id=''){
  const url=location.href.split('#')[0]+(id?'#'+id:'')
- const btn=id?document.querySelector('aside button'):document.querySelector('.share')
+ const btn=document.activeElement?.tagName==='BUTTON'?document.activeElement:null, label=btn?.textContent
  if(navigator.share)try{return await navigator.share({title:document.title,url})}catch(e){if(e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(url);btn.textContent='链接已复制';setTimeout(()=>btn.textContent=id?'分享这道菜':'分享这份菜单',2000)}
+ try{await navigator.clipboard.writeText(url);if(btn){btn.textContent='链接已复制';setTimeout(()=>btn.textContent=label,2000)}}
  catch{prompt('复制分享链接',url)}
 }
 window.onhashchange=route
+const bar=document.querySelector('.bar');addEventListener('scroll',()=>bar.classList.toggle('scrolled',scrollY>8),{passive:true})
 render();route()

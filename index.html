@@ -1,40 +1,32 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Petitfox’s Kitchen · 小狐狸的厨房</title>
-<meta name="description" content="小狐狸的厨房 · 一份写给家常菜的菜单。">
+<meta name="description" content="小狐狸的厨房 · 一份家常菜的菜单。">
 <meta property="og:image" content="https://kaiyuanwangsam.github.io/kitchen/petitfox.jpg">
-<meta name="theme-color" content="#16120f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23e8803a' d='M4 3Q13 5 19 13Q24 11 29 13Q35 5 44 3L42 21L47 30L24 45L1 30L6 21Z'/%3E%3Cpath fill='%23fff6df' d='M2 30Q17 25 24 40Q30 25 46 30L24 45Z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f5f3ee">
+<link rel="icon" href="seal.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&family=Noto+Serif+SC:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=15">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="fox" viewBox="0 0 48 48"><path d="M4 3Q13 5 19 13Q24 11 29 13Q35 5 44 3L42 21L47 30L24 45L1 30L6 21Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 30Q17 25 24 40Q30 25 46 30" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 24q2 3 5 0m12 0q2 3 5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="24" cy="40.5" rx="2.6" ry="1.9" fill="currentColor"/></symbol>
- <symbol id="orn" viewBox="0 0 240 16"><path d="M0 8H98M142 8H240" stroke="currentColor" stroke-width=".8"/><path d="M104 8l8-6 8 6-8 6z" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="120" cy="8" r="1.6" fill="currentColor"/><path d="M120 8l8-6 8 6-8 6z" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="100" cy="8" r="1.2" fill="currentColor"/><circle cx="140" cy="8" r="1.2" fill="currentColor"/></symbol>
-</svg>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Noto+Serif+SC:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=16">
 
-<div class="table">
-<article class="carte">
- <header class="mast">
-  <svg class="crest" width="46" height="46" aria-hidden="true"><use href="#fox"/></svg>
-  <p class="house">Petitfox’s Kitchen</p>
-  <h1>小狐狸的厨房</h1>
-  <svg class="orn" width="240" height="16" aria-hidden="true"><use href="#orn"/></svg>
-  <p class="season" id="season"></p>
-  <nav id="index" aria-label="菜单分类"></nav>
- </header>
+<header class="bar">
+ <a class="mark" href="#top"><img src="seal.jpg" alt="" width="34" height="34"><span>Petitfox’s Kitchen</span></a>
+ <nav id="index" aria-label="菜单分类"></nav>
+ <button class="share" onclick="sharePage()">分享</button>
+</header>
 
- <main id="menu"></main>
+<section class="intro" id="top">
+ <div class="meta"><p>菜单 <span>Menu</span></p><p id="season"></p><p id="count"></p></div>
+ <h1>小狐狸的厨房</h1>
+</section>
 
- <footer class="close-note">
-  <svg class="orn" width="240" height="16" aria-hidden="true"><use href="#orn"/></svg>
-  <p class="bon">敬请慢用</p>
-  <p class="bon-en">Bon appétit</p>
-  <button class="share" onclick="sharePage()">分享这份菜单</button>
-  <svg class="crest small" width="30" height="30" aria-hidden="true"><use href="#fox"/></svg>
- </footer>
-</article>
-</div>
+<main id="menu"></main>
 
-<dialog><button class="close" aria-label="关闭" onclick="closeDish()">×</button><div id="detail" tabindex="-1" autofocus></div></dialog>
-<script src="menu.js?v=15"></script><script src="app.js?v=15"></script></html>
+<footer class="end">
+ <img class="seal" src="seal.jpg" alt="少年和狐狸坐在山坡上看流星" width="72" height="72">
+ <p>敬请慢用</p><em>Bon appétit</em>
+ <div class="foot"><span>Petitfox’s Kitchen</span><button class="share" onclick="sharePage()">分享这份菜单</button><a href="#top">回到顶部 ↑</a></div>
+</footer>
+
+<dialog><button class="close" aria-label="关闭" onclick="closeDish()">关闭</button><div id="detail" tabindex="-1" autofocus></div></dialog>
+<script src="menu.js?v=16"></script><script src="app.js?v=16"></script></html>
