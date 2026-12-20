@@ -32,7 +32,7 @@ function medallion(d){
  const [w,h]=wide.includes(d.id)?[400,300]:[300,400]
  let [x,y,bw,bh]=cut?cut[0].split(' ').map(Number):[0,0,w,h]
  const transform=cut&&cut[2]||''
- const s=Math.min(bw,bh)*.9, cx=x+bw/2, cy=y+bh/2
+ const s=Math.min(bw,bh)*.84, cx=x+bw/2, cy=y+bh/2
  return `<svg class="dish" viewBox="${cx-s/2} ${cy-s/2} ${s} ${s}" role="img" aria-label="${d.name}">
   <defs><clipPath id="round-${d.id}"><circle cx="${cx}" cy="${cy}" r="${s/2}"/></clipPath></defs>
   <g clip-path="url(#round-${d.id})"><g transform="${transform}"><image href="${d.photo}" width="${w}" height="${h}" preserveAspectRatio="none"/></g></g>

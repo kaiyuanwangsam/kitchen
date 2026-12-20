@@ -58,7 +58,7 @@ h1,h2,h3,p{margin:0}
 .dishrow{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(16px,3vw,30px);
  max-width:680px;margin:0 auto;padding:clamp(14px,2vw,20px) 0}
 .dishrow+.dishrow{border-top:1px dotted #a3803f40}
-.plate{position:relative;width:clamp(74px,12vw,104px);aspect-ratio:1;border-radius:50%;
+.plate{position:relative;width:clamp(76px,12.5vw,112px);aspect-ratio:1;border-radius:50%;
  box-shadow:0 0 0 1px #a3803f80,0 0 0 5px #fbf7ef,0 0 0 6px #a3803f40,0 10px 18px -6px #3a281580,0 3px 5px -2px #3a281560;
  transition:transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
 .dish{display:block;width:100%;height:100%;border-radius:50%;filter:saturate(.92) contrast(1.04) sepia(.06)}
@@ -96,7 +96,7 @@ dialog[open]{animation:rise .6s cubic-bezier(.2,.8,.2,1)}
 #detail h2{margin-top:16px;font-weight:900;font-size:clamp(26px,5vw,34px);letter-spacing:.2em;margin-right:-.2em;line-height:1.35}
 #detail em{margin-top:6px;font:italic 400 20px/1.35 var(--latin);color:var(--soft)}
 #detail .orn{margin:26px 0 24px;width:200px}
-#detail p{font-size:16px;line-height:2.05;text-align:justify;text-align-last:center;letter-spacing:.04em;color:#3b3129}
+#detail p{font-size:16px;line-height:2.05;text-align:justify;text-align-last:left;letter-spacing:.04em;color:#3b3129}
 #detail button{margin-top:30px;font-size:13px;letter-spacing:.3em;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:4px;transition:color .3s,border-color .3s}
 #detail button:hover{color:var(--fox);border-color:var(--fox)}
 .close{position:absolute;right:28px;top:24px;z-index:2;width:36px;height:36px;font:300 28px/1 var(--latin);color:var(--muted);transition:color .3s,transform .4s}
