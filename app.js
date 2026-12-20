@@ -16,58 +16,38 @@ const cutouts={
  rice:['42 -16 369 308','M60 171 C44 75 148 2 243 2 Q321 2 365 43 Q372 50 375 55 C418 139 363 214 305 236 Q295 258 263 262 Q247 277 222 270 Q198 278 178 267 Q149 271 123 242 Q67 223 60 171Z'],
 }
 
-const courses=[
- ['main','主菜','Mains'],
- ['wok','小炒','From the Wok'],
- ['grain','面与饭','Noodles & Rice'],
- ['brunch','早午餐','Brunch'],
-]
+let region='全部'
 const cnNum='〇一二三四五六七八九'
-const cnCount=n=>n<10?cnNum[n]:n<20?'十'+(n%10?cnNum[n%10]:''):cnNum[Math.floor(n/10)]+'十'+(n%10?cnNum[n%10]:'')
-const pad=n=>String(n).padStart(2,'0')
 
-// A tight 4:5 crop of the photograph around the dish (centred on its cutout box).
-function frame(d,cls='shot'){
+// A tight crop of the photograph around the dish (centred on its cutout box), at ratio r = width/height.
+function frame(d,r=4/5,zoom=.8){
  const cut=cutouts[d.id]
  const [w,h]=wide.includes(d.id)?[400,300]:[300,400]
  const [x,y,bw,bh]=cut?cut[0].split(' ').map(Number):[0,0,w,h]
  const transform=cut&&cut[2]||''
- const r=1, H=Math.min(bh,bw/r)*.72, W=H*r, cx=x+bw/2, cy=y+bh/2
- return `<svg class="${cls}" viewBox="${cx-W/2} ${cy-H/2} ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${d.name}"><g transform="${transform}"><image href="${d.photo}" width="${w}" height="${h}" preserveAspectRatio="none"/></g></svg>`
+ const H=Math.min(bh,bw/r)*zoom, W=H*r, cx=x+bw/2, cy=y+bh/2
+ return `<svg class="shot" viewBox="${cx-W/2} ${cy-H/2} ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${d.name}"><g transform="${transform}"><image href="${d.photo}" width="${w}" height="${h}" preserveAspectRatio="none"/></g></svg>`
 }
-function entry(d){
- const tag=[d.region,d.style].filter(Boolean).join(' · ')
- return `<a class="dish" href="#${d.id}" data-id="${d.id}">
-  <span class="name"><b>${d.name}</b>${d===menu[0]?'<i class="new">New</i>':''}</span>
-  <em>${d.en}</em>
-  <span class="tag">${tag}</span>
-  <span class="thumb">${frame(d,'shot')}</span>
+const label=d=>[d.region,d.style||d.type].filter(Boolean).join(' · ')
+function card(d,big){
+ return `<a class="card${big?' big':''}" href="#${d.id}">
+  <span class="pic">${frame(d,big?5/4:4/5,big?.86:.8)}<i>${label(d)}</i>${d===menu[0]?'<b class="new">New</b>':''}</span>
+  <span class="cap"><h3>${d.name}</h3><em>${d.en}</em></span>
  </a>`
 }
 function render(){
- const groups=courses.map(c=>[c,menu.filter(d=>d.course===c[0])])
- const rest=menu.filter(d=>!courses.some(c=>c[0]===d.course))
- if(rest.length)groups.push([['more','其他','More'],rest])
- const shown=groups.filter(g=>g[1].length)
- $('index').innerHTML=shown.map(([c])=>`<a href="#course-${c[0]}" onclick="event.preventDefault();document.getElementById('course-${c[0]}').scrollIntoView({behavior:'smooth'})">${c[1]}</a>`).join('')
- $('menu').innerHTML=shown.map(([c,list],n)=>`<section class="course" id="course-${c[0]}">
-  <div class="side">
-   <p class="no">${pad(n+1)}</p><h2>${c[1]}</h2><p class="en">${c[2]}</p>
-   <figure class="preview">${list.map((d,i)=>`<span class="pv${i?'':' on'}" data-for="${d.id}">${frame(d,'shot')}</span>`).join('')}</figure>
-  </div>
-  <div class="list">${list.map(entry).join('')}</div>
- </section>`).join('')
- const now=new Date(), q=[3,3,0,0,0,1,1,1,2,2,2,3][now.getMonth()]
- $('season').innerHTML=`${String(now.getFullYear()).split('').map(c=>cnNum[c]).join('')} · ${'春夏秋冬'[q]} <span>${['Spring','Summer','Autumn','Winter'][q]} ${now.getFullYear()}</span>`
- $('count').innerHTML=`共${cnCount(menu.length)}道 <span>${menu.length} dishes</span>`
- // hovering a dish shows its photograph in the course column
- document.querySelectorAll('.course').forEach(sec=>sec.addEventListener('pointerover',e=>{
-  const a=e.target.closest('.dish'); if(!a)return
-  sec.querySelectorAll('.pv').forEach(p=>p.classList.toggle('on',p.dataset.for===a.dataset.id))
- }))
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'})
- document.querySelectorAll('.course').forEach(el=>io.observe(el))
+ const list=menu.filter(d=>region==='全部'||d.region===region)
+ $('filters').innerHTML=['全部',...new Set(menu.map(d=>d.region))].map(r=>`<button aria-pressed="${r===region}">${r}</button>`).join('')
+ $('lead').innerHTML=list.slice(0,2).map(d=>card(d,true)).join('')
+ $('grid').innerHTML=list.slice(2).map(d=>card(d)).join('')
+ $('count').textContent=`${list.length} DISHES`
 }
+$('filters').onclick=e=>{if(e.target.matches('button')){region=e.target.textContent;render()}}
+const now=new Date(), q=[3,3,0,0,0,1,1,1,2,2,2,3][now.getMonth()]
+$('season').textContent=`${['SPRING','SUMMER','AUTUMN','WINTER'][q]} ${now.getFullYear()}`
+$('issue').textContent=`${'春夏秋冬'[q]}日刊`
+$('year').textContent=now.getFullYear()
+$('latest').href='#'+menu[0].id
 function closeDish(){
  modal.close()
  history.replaceState(null,'',location.pathname+location.search)
@@ -77,8 +57,7 @@ modal.onclick=e=>{if(e.target===modal)closeDish()}
 function route(){
  const d=menu.find(x=>location.hash==='#'+x.id)
  if(!d)return modal.close()
- const c=courses.find(c=>c[0]===d.course)||['','其他','More']
- $('detail').innerHTML=`<aside><small>${c[1]} <span>${c[2]}</span>　—　${[d.region,d.style].filter(Boolean).join(' · ')}</small><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜</button></aside>`
+ $('detail').innerHTML=`<article><div class="meta"><span>${label(d)}</span><span>${d.type}</span></div><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜 ↗</button></article>`
  modal.showModal()
  modal.scrollTop=0
 }
@@ -90,5 +69,4 @@ async function sharePage(id=''){
  catch{prompt('复制分享链接',url)}
 }
 window.onhashchange=route
-const bar=document.querySelector('.bar');addEventListener('scroll',()=>bar.classList.toggle('scrolled',scrollY>8),{passive:true})
 render();route()
