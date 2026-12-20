@@ -75,28 +75,25 @@ footer div{width:var(--wrap);margin:40px auto 0;display:flex;justify-content:spa
 footer a:hover{color:var(--ember)}
 
 /* dish detail */
-dialog{padding:0;border:0;width:min(94vw,1060px);max-height:90dvh;background:var(--night2);color:var(--ink);border-radius:20px;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;box-shadow:0 0 0 1px var(--line),0 50px 100px -30px #000}
+dialog{padding:0;border:0;width:min(92vw,660px);max-height:90dvh;background:var(--night2);color:var(--ink);border-radius:20px;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;box-shadow:0 0 0 1px var(--line),0 50px 100px -30px #000}
 dialog[open]{animation:rise .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}}
 dialog::backdrop{background:#07081499;backdrop-filter:blur(8px)}body:has(dialog[open]){overflow:hidden}
 .close{position:sticky;top:16px;float:right;margin:16px 16px -58px 0;width:42px;height:42px;border-radius:50%;background:#11132acc;color:var(--ink);font-size:22px;z-index:2;box-shadow:0 0 0 1px var(--line);transition:transform .25s}
 .close:hover{transform:rotate(90deg)}
-#detail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-#detail>img{width:100%;display:block}
-#detail>.original{height:min(90dvh,740px);object-fit:cover}
-#detail:has(.wide){grid-template-columns:1fr}#detail>.wide{height:52dvh}#detail:has(.wide) aside{padding:34px 52px 40px}#detail:has(.wide) aside p{margin:22px 0 28px;padding-top:20px}
-#detail>img:not(.original){grid-column:1/-1;width:auto;max-width:100%;max-height:80dvh;justify-self:center}
-aside{padding:60px 52px;align-self:center}
+#detail{text-align:center}
+aside{padding:72px 64px 60px}
 aside small{font-size:13px;letter-spacing:2px;color:var(--ember)}
 aside h2{font-size:46px;font-weight:900;letter-spacing:4px;margin:16px 0 8px;line-height:1.15}
 aside em{font:italic 23px var(--latin);color:var(--soft)}
-aside p{margin:30px 0 40px;padding-top:28px;border-top:1px solid var(--line);font:17px/2.1 var(--serif);color:#e6dbe8}
+aside p{position:relative;margin:34px 0 42px;padding-top:34px;text-align:justify;font:17px/2.15 var(--serif);color:#e6dbe8}
+aside p::before{content:"";position:absolute;top:0;left:50%;width:56px;height:1px;margin-left:-28px;background:var(--ember);opacity:.7}
 aside button{padding:11px 24px;border:1px solid #ffffff38;border-radius:40px;font-size:14px;transition:all .25s}
 aside button:hover{background:var(--ink);color:var(--night)}
 
 @media(max-width:980px){
  #grid{gap:56px 30px}#grid>a{flex-basis:calc((100% - 30px)/2)}
- #detail{grid-template-columns:1fr}#detail>.original{height:auto;max-height:62dvh}aside{padding:34px}}
+ aside{padding:64px 30px 40px}}
 @media(max-width:720px){
  .top{height:70px}.logo{font-size:21px;gap:7px}.logo svg{width:28px}.share{padding:7px 13px;font-size:12px}
  .hero{grid-template-columns:1fr;padding:6px 0 60px;gap:30px}
@@ -109,5 +106,5 @@ aside button:hover{background:var(--ink);color:var(--night)}
  .dish{aspect-ratio:1.05}
  #grid small{margin-top:14px;font-size:10px;letter-spacing:1px}#grid h3{font-size:17px;letter-spacing:1px}#grid em{font-size:15px}
  footer{padding:50px 0 30px}footer div{font-size:14px}
- aside{padding:26px 22px 32px}aside h2{font-size:32px}aside p{font-size:16px;margin:22px 0 28px;padding-top:20px}}
+ aside{padding:62px 22px 32px}aside h2{font-size:32px}aside p{font-size:16px;margin:22px 0 28px;padding-top:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}

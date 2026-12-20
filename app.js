@@ -49,7 +49,7 @@ modal.onclick=e=>{if(e.target===modal)closeDish()}
 function route(){
  const d=menu.find(x=>location.hash==='#'+x.id)
  if(!d)return modal.close()
- $('detail').innerHTML=`<img class="original${wide.includes(d.id)?' wide':''}" src="${d.photo}" alt="${d.name}"><aside><small>${[d.region,d.style].filter(Boolean).join(" · ")}　/　${d.type}</small><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜 ↗</button></aside>${d.extra?'<img src="'+d.extra+'" alt="'+(d.extraAlt||'')+'">':''}`
+ $('detail').innerHTML=`<aside><small>${[d.region,d.style].filter(Boolean).join(" · ")}　/　${d.type}</small><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜 ↗</button></aside>`
  modal.showModal()
  modal.scrollTop=0
 }

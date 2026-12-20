@@ -1,13 +1,13 @@
 const menu = [
- {id:'steak',name:'香煎牛排配西兰花',en:'Seared steak with broccoli & garlic',region:'西式',style:'',type:'牛排',photo:'photos/9458.jpg',extra:'photos/9457.jpg',extraAlt:'牛排、西兰花和蒜瓣还在锅里的样子',note:'牛排外面煎出焦香的壳，切开里面还是粉红的。西兰花和整瓣蒜跟着一起煎，蒜煎到软软甜甜。'},
- {id:'braised',name:'卤鸡腿卤蛋',en:'Soy-braised drumsticks & eggs',region:'中式',style:'',type:'卤味',photo:'photos/9412.jpg',note:'鸡腿和鸡蛋一起卤成酱色，锅里还有八角和葱段。'},
- {id:'tomatobeef',name:'番茄牛肉炒蛋',en:'Tomato, egg & beef stir-fry',region:'中式',style:'',type:'炒菜',photo:'photos/9399.jpg',note:'番茄炒出红红的汤汁，鸡蛋和牛肉都裹在里面，最后撒一把葱花。'},
- {id:'noodles',name:'番茄鸡蛋面',en:'Tomato & egg noodles',region:'中式',style:'',type:'面食',frame:[1.14,51,56],photo:'photos/9158.jpg',note:'番茄煮出红汤，鸡蛋散成软软的小块。最后撒一把葱花，趁热吃。'},
- {id:'wrap',name:'柠檬香煎鸡肉土豆卷饼',en:'Lemon chicken & potato wrap',region:'西式',style:'',type:'面包与卷饼',frame:[1.13,48,52],photo:'photos/9213.jpg',note:'鸡肉和小块土豆煎到金黄，挤点柠檬汁，用热饼卷起来。'},
- {id:'disanxian',name:'地三鲜',en:'Eggplant, potato & green pepper',region:'中式',style:'东北菜',type:'炒菜',frame:[1.08,50,51],photo:'photos/9139.jpg',note:'茄子吸饱汤汁，土豆绵软，青椒还留着一点脆。'},
- {id:'pasta',name:'番茄牛肉意面',en:'Beef & tomato spaghetti',region:'西式',style:'意式',type:'面食',frame:[1.16,50,47],photo:'photos/9032.jpg',note:'一锅红亮的番茄汁，裹住面条和大块牛肉。'},
- {id:'hotdog',name:'美式热狗',en:'Classic American hot dog',region:'西式',style:'美式',type:'面包与卷饼',frame:[1.14,50,50,-78],photo:'photos/9138.jpg',extra:'photos/9168.jpg',extraAlt:'两份热狗的合照',note:'面包里垫上生菜，番茄酱和黄芥末挤成两条波浪线。'},
- {id:'kungpao',name:'宫保鸡丁',en:'Kung pao chicken',region:'中式',style:'川菜',type:'炒菜',frame:[1.13,49,54],photo:'photos/9180.jpg',note:'鸡丁和蔬菜切成差不多大的小块，刚好一勺舀起好几种滋味。'},
- {id:'eggs',name:'番茄青椒煎蛋',en:'Eggs with tomatoes & peppers',region:'西式',style:'',type:'煎蛋',frame:[1.87,58,50],photo:'photos/8894.jpg',note:'热气升起来的时候，两颗蛋黄还亮晶晶的。'},
- {id:'rice',name:'洋葱青椒牛肉盖饭',en:'Beef & pepper rice bowl',region:'中式',style:'',type:'米饭',frame:[1.55,52,57],photo:'photos/9201.jpg',note:'洋葱、青椒和牛肉铺在米饭上，拌一拌，让饭粒也沾上酱汁。'}
+ {id:'steak',name:'香煎牛排配西兰花',en:'Seared steak with broccoli & garlic',region:'西式',style:'',type:'牛排',photo:'photos/9458.jpg',note:'Steak 一词在十五世纪进入英语，多半源自古诺尔斯语的 steik，意思是“烤肉”。几百年过去，火候仍是它唯一的秘密：外层焦香成壳，内里留一抹温柔的粉红。西兰花与整瓣蒜在同一口锅里，借着余温慢慢软下来。'},
+ {id:'braised',name:'卤鸡腿卤蛋',en:'Soy-braised drumsticks & eggs',region:'中式',style:'',type:'卤味',photo:'photos/9412.jpg',note:'《楚辞·招魂》里有一道“露鸡”，郭沫若释作“卤鸡”，人们常把它当作卤味最早的影子。两千多年后，卤仍是一件急不来的事。八角、葱段与酱色的汤在小火里一点点渗进去，把时间熬成琥珀色。'},
+ {id:'tomatobeef',name:'番茄牛肉炒蛋',en:'Tomato, egg & beef stir-fry',region:'中式',style:'',type:'炒菜',photo:'photos/9399.jpg',note:'番茄在明代万历年间远渡而来，《群芳谱》称它“蕃柿”，此后三百多年，它只是供人观赏的红果。直到上世纪三十年代它才被端上餐桌，又过了二十年，才走进寻常人家。如今它与鸡蛋、牛肉同锅，熬出一汪酸甜的红汤。'},
+ {id:'noodles',name:'番茄鸡蛋面',en:'Tomato & egg noodles',region:'中式',style:'',type:'面食',frame:[1.14,51,56],photo:'photos/9158.jpg',note:'考古学家在青海喇家遗址一只倒扣的陶碗里，发现过约四千年前的小米面条。面条是中国最古老的吃食之一，番茄却是近百年才进门的客人。一老一新同在一碗，汤是红的，蛋是金的，撒一把葱花，便是许多人记忆里家的味道。'},
+ {id:'wrap',name:'柠檬香煎鸡肉土豆卷饼',en:'Lemon chicken & potato wrap',region:'西式',style:'',type:'面包与卷饼',frame:[1.13,48,52],photo:'photos/9213.jpg',note:'墨西哥人吃玉米饼已有几千年，十六世纪西班牙人带来小麦，才有了柔软的面粉薄饼。它向来包容，什么都卷得下。这一卷里是煎到金黄的鸡肉与土豆，柠檬和香草的清气，把一切收得干干净净。'},
+ {id:'disanxian',name:'地三鲜',en:'Eggplant, potato & green pepper',region:'中式',style:'东北菜',type:'炒菜',frame:[1.08,50,51],photo:'photos/9139.jpg',note:'在东北，“三鲜”不必是山珍海味。茄子、土豆、青椒都是地里长出来的，便叫“地三鲜”；江南人则另有一道“水三鲜”，用的是茭白、慈菇和藕。最寻常的三样，经一番油与火，土豆绵软，茄子吸饱酱汁，青椒还留着一点脆。'},
+ {id:'pasta',name:'番茄牛肉意面',en:'Beef & tomato spaghetti',region:'西式',style:'意式',type:'面食',frame:[1.16,50,47],photo:'photos/9032.jpg',note:'番茄从美洲来到欧洲，在意大利被观望了很久。1790 年，厨师 Francesco Leonardi 在菜谱里写下番茄配面的做法；到了十九世纪，那不勒斯的厨书已说番茄面“人人各有做法”。这一锅里，牛肉小块慢炖，番茄熬到红亮，每一根面都挂上了酱。'},
+ {id:'hotdog',name:'美式热狗',en:'Classic American hot dog',region:'西式',style:'美式',type:'面包与卷饼',frame:[1.14,50,50,-78],photo:'photos/9138.jpg',note:'十九世纪，德国移民把法兰克福香肠带到纽约，推着小车沿街叫卖。后来在康尼岛的海边，它被夹进长面包；1916 年开张的 Nathan\'s，让它成了美国夏天的符号。“hot dog”这个名字从哪来，至今众说纷纭。这一份照着老样子：生菜垫底，番茄酱与黄芥末挤成两道波浪。'},
+ {id:'kungpao',name:'宫保鸡丁',en:'Kung pao chicken',region:'中式',style:'川菜',type:'炒菜',frame:[1.13,49,54],photo:'photos/9180.jpg',note:'晚清的丁宝桢做过四川总督，加封太子少保，人称“丁宫保”。相传这道鸡丁是他家厨的手艺，后来便以他的官衔为名。鸡丁与蔬菜切成相仿的小丁，一勺下去，咸里带甜，几种滋味都在。'},
+ {id:'eggs',name:'番茄青椒煎蛋',en:'Eggs with tomatoes & peppers',region:'西式',style:'',type:'煎蛋',frame:[1.87,58,50],photo:'photos/8894.jpg',note:'在北非马格里布，人们叫它 shakshuka，当地阿拉伯语里是“混在一起”的意思。番茄、青椒熬成浓稠的底，鸡蛋直接卧在上面，慢慢凝住。上世纪五十年代，它随北非犹太移民去了以色列，在那里扎了根。'},
+ {id:'rice',name:'洋葱青椒牛肉盖饭',en:'Beef & pepper rice bowl',region:'中式',style:'',type:'米饭',frame:[1.55,52,57],photo:'photos/9201.jpg',note:'把菜盖在饭上，一碗便是一顿，这是最朴素的吃饭道理。隔海的东京，1899 年开张的吉野家把牛肉锅直接浇在米饭上，后来成了人们熟悉的牛丼。这一碗是家常的版本：洋葱、青椒与牛肉大火炒香，连汁带汤铺在白饭上，每一粒米都有了味道。'}
 ]
