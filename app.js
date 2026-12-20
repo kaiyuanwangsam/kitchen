@@ -22,14 +22,6 @@ const cnNum='〇一二三四五六七八九'
 const sections=[['cn','中式','Chinese Kitchen'],['west','西式','Western Kitchen']]
 function sectionOf(d){return sections.find(s=>s[1]===d.region)||['r-'+d.region,d.region,'',]}
 const pad=n=>String(n).padStart(2,'0')
-const facts=[
- '番茄在明代万历年间就到了中国，却被当作观赏的红果三百多年，直到上世纪三十年代才被端上餐桌。',
- '“三文鱼”是粤语照着英文 salmon 念出来的，而 salmon 又来自拉丁语的 salmo。',
- '宫保鸡丁的“宫保”，来自晚清四川总督丁宝桢的官衔“太子少保”。',
- '1790 年，厨师 Francesco Leonardi 就在菜谱里写下了番茄配面的做法。',
- 'shakshuka 在北非马格里布的阿拉伯语里，意思是“混在一起”。',
- '《楚辞·招魂》里有一道“露鸡”，郭沫若释作“卤鸡”。',
-]
 
 // A tight 4:5 crop of the photograph around the dish (centred on its cutout box).
 function frame(d,r=4/5,zoom=.8){
@@ -61,7 +53,6 @@ $('season').textContent=`${['SPRING','SUMMER','AUTUMN','WINTER'][q]} ${now.getFu
 $('issue').textContent=`${'春夏秋冬'[q]}日刊`
 $('count').textContent=`${menu.length} DISHES`
 $('year').textContent=now.getFullYear()
-$('fact').textContent=facts[Math.floor(Math.random()*facts.length)]
 function closeDish(){
  modal.close()
  history.replaceState(null,'',location.pathname+location.search)
