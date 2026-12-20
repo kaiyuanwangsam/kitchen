@@ -31,7 +31,7 @@ h1,h2,h3,p{margin:0}
 
 /* dateline + masthead */
 .dateline{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 24px;padding:15px 0 13px;border-bottom:1px solid var(--ink);font:400 12px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.masthead{font:900 clamp(78px,21.6vw,330px)/.82 var(--grot);letter-spacing:-.045em;margin:clamp(14px,2vw,26px) 0 clamp(14px,2.2vw,30px) -.035em;white-space:nowrap;width:max-content}
+.masthead{font:900 clamp(78px,21.6vw,330px)/.82 var(--grot);letter-spacing:-.04em;margin:clamp(14px,2vw,26px) 0 clamp(14px,2.2vw,30px) -.035em;white-space:nowrap;width:max-content}
 .standfirst{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px 36px;padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 .standfirst strong{font:900 clamp(22px,2.3vw,30px)/1.2 var(--hei);letter-spacing:.02em}
 .standfirst p{font:400 clamp(17px,1.7vw,22px)/1.5 var(--song);color:var(--soft)}

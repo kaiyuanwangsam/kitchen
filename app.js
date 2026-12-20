@@ -31,7 +31,7 @@ function frame(d,r=4/5,zoom=.8){
 const label=d=>[d.region,d.style||d.type].filter(Boolean).join(' · ')
 function card(d,big){
  return `<a class="card${big?' big':''}" href="#${d.id}">
-  <span class="pic">${frame(d,big?5/4:4/5,big?.86:.8)}<i>${label(d)}</i>${d===menu[0]?'<b class="new">New</b>':''}</span>
+  <span class="pic">${frame(d,big?5/4:4/5,big?.76:.8)}<i>${label(d)}</i>${d===menu[0]?'<b class="new">New</b>':''}</span>
   <span class="cap"><h3>${d.name}</h3><em>${d.en}</em></span>
  </a>`
 }
@@ -71,6 +71,6 @@ async function sharePage(id=''){
 window.onhashchange=route
 // the masthead word spans the full width of the page
 function fitMast(){const m=document.querySelector('.masthead'),box=m.parentElement.clientWidth-parseFloat(getComputedStyle(m.parentElement).paddingLeft)*2
- m.style.fontSize='';const f=parseFloat(getComputedStyle(m).fontSize);m.style.fontSize=f*box/m.getBoundingClientRect().width*1.035+'px'}
+ m.style.fontSize='';const f=parseFloat(getComputedStyle(m).fontSize);m.style.fontSize=f*box/m.getBoundingClientRect().width*.995+'px'}
 addEventListener('resize',fitMast);document.fonts.ready.then(fitMast);fitMast()
 render();route()
