@@ -7,7 +7,7 @@
 <link rel="icon" href="seal.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800;900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Serif+SC:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 
 <div class="page" id="top">
  <header class="nav">
@@ -23,13 +23,24 @@
  <div class="standfirst">
   <strong>小狐狸的厨房</strong>
   <p>关于慢火里的卤汁、锅里的三文鱼，和花了三百年才上桌的番茄。</p>
-  <a class="pill ghost" id="latest" href="#">最新一道 <span>↗</span></a>
  </div>
 
- <main>
-  <section id="lead" class="lead"></section>
-  <section id="grid" class="grid"></section>
- </main>
+ <div class="front">
+  <section>
+   <h4>编者按 <span>Editor’s note</span></h4>
+   <p>这里收着厨房里做过的每一道菜，中餐和西餐都有，按吃法分成几栏。点开任意一道，就能读到它的来历：从哪里来，又怎样一路走进今天的锅里。</p>
+  </section>
+  <section>
+   <h4>本期目录 <span>In this issue</span></h4>
+   <ol id="toc"></ol>
+  </section>
+  <section>
+   <h4>你知道吗 <span>Did you know</span></h4>
+   <p class="fact" id="fact"></p>
+  </section>
+ </div>
+
+ <main id="menu"></main>
 
  <footer class="foot">
   <img src="seal.jpg" alt="少年和狐狸坐在山坡上看流星" width="44" height="44">
@@ -40,4 +51,4 @@
 </div>
 
 <dialog><button class="close" aria-label="关闭" onclick="closeDish()">关闭 ✕</button><div id="detail" tabindex="-1" autofocus></div></dialog>
-<script src="menu.js?v=22"></script><script src="app.js?v=22"></script></html>
+<script src="menu.js?v=23"></script><script src="app.js?v=23"></script></html>

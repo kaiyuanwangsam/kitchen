@@ -16,10 +16,27 @@ const cutouts={
  rice:['42 -16 369 308','M60 171 C44 75 148 2 243 2 Q321 2 365 43 Q372 50 375 55 C418 139 363 214 305 236 Q295 258 263 262 Q247 277 222 270 Q198 278 178 267 Q149 271 123 242 Q67 223 60 171Z'],
 }
 
-let region='全部'
+let section='全部'
 const cnNum='〇一二三四五六七八九'
+// Sections of the page, by each dish's type. A new type that is not listed here lands in 其他.
+const sections=[
+ ['meat','肉与鱼','Meat & Fish',['鱼','牛排','卤味']],
+ ['wok','小炒','From the Wok',['炒菜']],
+ ['grain','面与饭','Noodles & Rice',['面食','米饭']],
+ ['brunch','早午','Brunch',['面包与卷饼','煎蛋']],
+]
+const sectionOf=d=>sections.find(s=>s[3].includes(d.type))||['more','其他','More',[]]
+const pad=n=>String(n).padStart(2,'0')
+const facts=[
+ '番茄在明代万历年间就到了中国，却被当作观赏的红果三百多年，直到上世纪三十年代才被端上餐桌。',
+ '“三文鱼”是粤语照着英文 salmon 念出来的，而 salmon 又来自拉丁语的 salmo。',
+ '宫保鸡丁的“宫保”，来自晚清四川总督丁宝桢的官衔“太子少保”。',
+ '1790 年，厨师 Francesco Leonardi 就在菜谱里写下了番茄配面的做法。',
+ 'shakshuka 在北非马格里布的阿拉伯语里，意思是“混在一起”。',
+ '《楚辞·招魂》里有一道“露鸡”，郭沫若释作“卤鸡”。',
+]
 
-// A tight crop of the photograph around the dish (centred on its cutout box), at ratio r = width/height.
+// A tight 4:5 crop of the photograph around the dish (centred on its cutout box).
 function frame(d,r=4/5,zoom=.8){
  const cut=cutouts[d.id]
  const [w,h]=wide.includes(d.id)?[400,300]:[300,400]
@@ -29,25 +46,27 @@ function frame(d,r=4/5,zoom=.8){
  return `<svg class="shot" viewBox="${cx-W/2} ${cy-H/2} ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${d.name}"><g transform="${transform}"><image href="${d.photo}" width="${w}" height="${h}" preserveAspectRatio="none"/></g></svg>`
 }
 const label=d=>[d.region,d.style||d.type].filter(Boolean).join(' · ')
-function card(d,big){
- return `<a class="card${big?' big':''}" href="#${d.id}">
-  <span class="pic">${frame(d,big?5/4:4/5,big?.76:.8)}<i>${label(d)}</i>${d===menu[0]?'<b class="new">New</b>':''}</span>
-  <span class="cap"><h3>${d.name}</h3><em>${d.en}</em></span>
- </a>`
+const card=d=>`<a class="card" href="#${d.id}"><span class="pic">${frame(d)}<i>${label(d)}</i></span><span class="cap"><h3>${d.name}</h3><em>${d.en}</em></span></a>`
+function groups(){
+ const g=[...sections,['more','其他','More',[]]].map(s=>[s,menu.filter(d=>sectionOf(d)[0]===s[0])])
+ return g.filter(x=>x[1].length)
 }
 function render(){
- const list=menu.filter(d=>region==='全部'||d.region===region)
- $('filters').innerHTML=['全部',...new Set(menu.map(d=>d.region))].map(r=>`<button aria-pressed="${r===region}">${r}</button>`).join('')
- $('lead').innerHTML=list.slice(0,2).map(d=>card(d,true)).join('')
- $('grid').innerHTML=list.slice(2).map(d=>card(d)).join('')
- $('count').textContent=`${list.length} DISHES`
+ const all=groups()
+ $('filters').innerHTML=['全部',...all.map(([s])=>s[1])].map(n=>`<button aria-pressed="${n===section}">${n}</button>`).join('')
+ $('toc').innerHTML=all.map(([s,l],i)=>`<li><a href="#sec-${s[0]}" onclick="event.preventDefault();section='全部';render();document.getElementById('sec-${s[0]}').scrollIntoView({behavior:'smooth'})"><span>${pad(i+1)}</span>${s[1]}<i></i>${l.length} 道</a></li>`).join('')
+ $('menu').innerHTML=all.filter(([s])=>section==='全部'||s[1]===section).map(([s,l])=>`<section class="sec" id="sec-${s[0]}">
+  <header><span class="no">${pad(all.findIndex(x=>x[0]===s)+1)}</span><h2>${s[1]}</h2><span class="en">${s[2]} · ${l.length} ${l.length>1?'DISHES':'DISH'}</span></header>
+  <div class="grid">${l.map(card).join('')}</div>
+ </section>`).join('')
 }
-$('filters').onclick=e=>{if(e.target.matches('button')){region=e.target.textContent;render()}}
+$('filters').onclick=e=>{if(e.target.matches('button')){section=e.target.textContent;render();document.querySelector('main').scrollIntoView({behavior:'smooth'})}}
 const now=new Date(), q=[3,3,0,0,0,1,1,1,2,2,2,3][now.getMonth()]
 $('season').textContent=`${['SPRING','SUMMER','AUTUMN','WINTER'][q]} ${now.getFullYear()}`
 $('issue').textContent=`${'春夏秋冬'[q]}日刊`
+$('count').textContent=`${menu.length} DISHES`
 $('year').textContent=now.getFullYear()
-$('latest').href='#'+menu[0].id
+$('fact').textContent=facts[Math.floor(Math.random()*facts.length)]
 function closeDish(){
  modal.close()
  history.replaceState(null,'',location.pathname+location.search)
@@ -57,7 +76,7 @@ modal.onclick=e=>{if(e.target===modal)closeDish()}
 function route(){
  const d=menu.find(x=>location.hash==='#'+x.id)
  if(!d)return modal.close()
- $('detail').innerHTML=`<article><div class="meta"><span>${label(d)}</span><span>No. ${String(menu.indexOf(d)+1).padStart(2,"0")}</span></div><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜 ↗</button></article>`
+ $('detail').innerHTML=`<article><div class="meta"><span>${label(d)}</span><span>${sectionOf(d)[1]} · No. ${pad(menu.indexOf(d)+1)}</span></div><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜 ↗</button></article>`
  modal.showModal()
  modal.scrollTop=0
 }
