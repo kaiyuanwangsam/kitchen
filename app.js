@@ -18,14 +18,9 @@ const cutouts={
 
 let section='全部'
 const cnNum='〇一二三四五六七八九'
-// Sections of the page, by each dish's type. A new type that is not listed here lands in 其他.
-const sections=[
- ['meat','肉与鱼','Meat & Fish',['鱼','牛排','卤味']],
- ['wok','小炒','From the Wok',['炒菜']],
- ['grain','面与饭','Noodles & Rice',['面食','米饭']],
- ['brunch','早午','Brunch',['面包与卷饼','煎蛋']],
-]
-const sectionOf=d=>sections.find(s=>s[3].includes(d.type))||['more','其他','More',[]]
+// Sections of the page, by each dish's region (中式 / 西式). Any other region gets its own section after these.
+const sections=[['cn','中式','Chinese Kitchen'],['west','西式','Western Kitchen']]
+function sectionOf(d){return sections.find(s=>s[1]===d.region)||['r-'+d.region,d.region,'',]}
 const pad=n=>String(n).padStart(2,'0')
 const facts=[
  '番茄在明代万历年间就到了中国，却被当作观赏的红果三百多年，直到上世纪三十年代才被端上餐桌。',
@@ -45,18 +40,18 @@ function frame(d,r=4/5,zoom=.8){
  const H=Math.min(bh,bw/r)*zoom, W=H*r, cx=x+bw/2, cy=y+bh/2
  return `<svg class="shot" viewBox="${cx-W/2} ${cy-H/2} ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${d.name}"><g transform="${transform}"><image href="${d.photo}" width="${w}" height="${h}" preserveAspectRatio="none"/></g></svg>`
 }
-const label=d=>[d.region,d.style||d.type].filter(Boolean).join(' · ')
+const label=d=>[d.style,d.type].filter(Boolean).join(' · ')
 const card=d=>`<a class="card" href="#${d.id}"><span class="pic">${frame(d)}<i>${label(d)}</i></span><span class="cap"><h3>${d.name}</h3><em>${d.en}</em></span></a>`
 function groups(){
- const g=[...sections,['more','其他','More',[]]].map(s=>[s,menu.filter(d=>sectionOf(d)[0]===s[0])])
- return g.filter(x=>x[1].length)
+ const extra=[...new Set(menu.map(d=>d.region))].filter(r=>!sections.some(s=>s[1]===r)).map(r=>['r-'+r,r,''])
+ return [...sections,...extra].map(s=>[s,menu.filter(d=>sectionOf(d)[0]===s[0])]).filter(x=>x[1].length)
 }
 function render(){
  const all=groups()
  $('filters').innerHTML=['全部',...all.map(([s])=>s[1])].map(n=>`<button aria-pressed="${n===section}">${n}</button>`).join('')
  $('toc').innerHTML=all.map(([s,l],i)=>`<li><a href="#sec-${s[0]}" onclick="event.preventDefault();section='全部';render();document.getElementById('sec-${s[0]}').scrollIntoView({behavior:'smooth'})"><span>${pad(i+1)}</span>${s[1]}<i></i>${l.length} 道</a></li>`).join('')
  $('menu').innerHTML=all.filter(([s])=>section==='全部'||s[1]===section).map(([s,l])=>`<section class="sec" id="sec-${s[0]}">
-  <header><span class="no">${pad(all.findIndex(x=>x[0]===s)+1)}</span><h2>${s[1]}</h2><span class="en">${s[2]} · ${l.length} ${l.length>1?'DISHES':'DISH'}</span></header>
+  <header><span class="no">${pad(all.findIndex(x=>x[0]===s)+1)}</span><h2>${s[1]}</h2><span class="en">${s[2]?s[2]+' · ':''}${l.length} ${l.length>1?'DISHES':'DISH'}</span></header>
   <div class="grid">${l.map(card).join('')}</div>
  </section>`).join('')
 }
@@ -76,7 +71,7 @@ modal.onclick=e=>{if(e.target===modal)closeDish()}
 function route(){
  const d=menu.find(x=>location.hash==='#'+x.id)
  if(!d)return modal.close()
- $('detail').innerHTML=`<article><div class="meta"><span>${label(d)}</span><span>${sectionOf(d)[1]} · No. ${pad(menu.indexOf(d)+1)}</span></div><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜 ↗</button></article>`
+ $('detail').innerHTML=`<article><div class="meta"><span>${[d.region,d.style,d.type].filter(Boolean).join(' · ')}</span><span>No. ${pad(menu.indexOf(d)+1)}</span></div><h2>${d.name}</h2><em>${d.en}</em><p>${d.note}</p><button onclick="sharePage('${d.id}')">分享这道菜 ↗</button></article>`
  modal.showModal()
  modal.scrollTop=0
 }
