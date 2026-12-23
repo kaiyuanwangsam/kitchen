@@ -1,4 +1,5 @@
 const menu = [
+ {id:'stew',name:'番茄土豆炖牛肉',en:'Beef stew with tomato & potato',region:'中式',style:'',type:'炖菜',photo:'photos/9491.jpg',note:'土豆最早在南美的的喀喀湖一带被人驯化，距今约七千年。十七世纪中叶，荷兰人在台湾见到有人种它，此后它传进福建、广东；“马铃薯”这个名字，最早见于 1700 年的福建方志。番茄也是远道而来的客人。到了中国人的炖锅里，它们和牛肉、几颗八角一起，在小火上慢慢咕嘟：番茄煮到起皱，化成一锅红汤，土豆块吸饱了汁。'},
  {id:'salmon',name:'香煎三文鱼',en:'Pan-seared salmon, lemon & broccoli',region:'西式',style:'',type:'鱼',photo:'photos/9464.jpg',note:'老普林尼在《自然史》里写过，在高卢的阿基坦，人们爱河里的鲑鱼，胜过一切海鱼。它的拉丁名 salmo 辗转法语，成了英语的 salmon，粤语照着音念，便有了“三文鱼”。它生在河里，长在海里，最后又逆流回到出生的地方。这一锅不必繁复：鱼肉煎到金黄，柠檬片在油里浸出清香，西兰花与两段面包吸着锅底的汁。'},
  {id:'steak',name:'香煎牛排配西兰花',en:'Seared steak with broccoli & garlic',region:'西式',style:'',type:'牛排',photo:'photos/9458.jpg',note:'Steak 一词在十五世纪进入英语，多半源自古诺尔斯语的 steik，意思是“烤肉”。几百年过去，火候仍是它唯一的秘密：外层焦香成壳，内里留一抹温柔的粉红。西兰花与整瓣蒜在同一口锅里，借着余温慢慢软下来。'},
  {id:'braised',name:'卤鸡腿卤蛋',en:'Soy-braised drumsticks & eggs',region:'中式',style:'',type:'卤味',photo:'photos/9412.jpg',note:'《楚辞·招魂》里有一道“露鸡”，郭沫若释作“卤鸡”，人们常把它当作卤味最早的影子。两千多年后，卤仍是一件急不来的事。八角、葱段与酱色的汤在小火里一点点渗进去，把时间熬成琥珀色。'},
