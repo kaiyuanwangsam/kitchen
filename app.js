@@ -1,7 +1,8 @@
 const $=id=>document.getElementById(id), modal=document.querySelector('dialog')
-const wide=['eggs','rice','steak','salmon','stew','teriyaki'] // landscape photos
+const wide=['eggs','rice','steak','salmon','stew','teriyaki','cheeseburger'] // landscape photos
 // Paths use the original photograph's coordinates scaled to a 400-unit long edge.
 const cutouts={
+ cheeseburger:['115 -30 280 350','M140 145 C140 85 190 40 255 40 C320 40 370 85 370 145 C370 205 320 250 255 250 C190 250 140 205 140 145Z'],
  teriyaki:['45 0 280 266','M59 141 C59 65 120 4 196 4 C272 4 334 65 334 141 C334 217 272 278 196 278 C120 278 59 217 59 141Z'],
  stew:['0 20 400 280','M4 160 C4 80 90 22 200 22 C310 22 396 80 396 160 C396 240 310 298 200 298 C90 298 4 240 4 160Z'],
  salmon:['36 4 366 298','M60 95 C85 45 140 15 200 10 C280 5 350 45 378 115 C392 145 400 175 396 205 C392 250 340 292 270 298 C210 302 160 285 130 262 C100 242 70 215 55 185 C40 160 40 125 60 95Z'],
